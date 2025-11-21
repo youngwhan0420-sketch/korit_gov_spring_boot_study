@@ -41,13 +41,19 @@ public class PostRepository {
         return posts;
     }
 
-    //단건 조회
+    //단건 조회fdgdfgdfg
     public Post findPostByPostId(Integer postId) {
         return posts.stream()
                 .filter(post -> post.getPostId().equals(postId))
                 .findFirst()
                 .orElse(null);
     }
-    //contains
+    //키워드 조회(contains)
+    public List<Post> findPostByKeyword(String keyword) {
+        return posts.stream()
+                .filter(post -> post.getTitle().contains(keyword))
+                .toList();
+
+    }
 
 }

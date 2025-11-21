@@ -45,10 +45,24 @@ public class PostService {
 
     //단건 조회
     public ApiRespDto<Post> getPostByPostId(Integer postId) {
+        public ApiRespDto<Post> getPostByPostId(Integer postId) {
+                      Post post = postRepository.findByPostId(postId);
+                      if (post == null) {
+                              return new ApiRespDto<>("failed", "해당 ID의 게시글이 없습니다.", null);
+                          }
+                      return new ApiRespDto<>("success", "단건 조회 성공", post);
+                  }
 
-    }
+              // keyword 조회
+              public ApiRespDto<List<Post>> getPostByKeyword(String keyword) {
+                      List<Post> postList = postRepository.findByKeyword(keyword);
+                      if (postList == null || postList.isEmpty()) {
+                              return new ApiRespDto<>("failed", "해당 키워드의 게시글이 없습니다.", postList);
+                          }
+                      return new ApiRespDto<>("success", "키워드 조회 성공", postList);
+                  }
+          }
 
 
-    //keyword 조회
-}
+dfgdfgdfg
 
